@@ -1,0 +1,2923 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "substack.AppStorePlan": {
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "amount_cents": {
+          "example": 1400,
+          "type": "integer"
+        },
+        "currency": {
+          "example": "usd",
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "display_price": {
+          "example": "$14",
+          "type": "string"
+        },
+        "is_founding": {
+          "type": "boolean"
+        },
+        "period": {
+          "example": "month",
+          "type": "string"
+        },
+        "sku": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.CategoriesResult": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/substack.Category"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "substack.Category": {
+      "properties": {
+        "emoji": {
+          "example": "🕹",
+          "type": "string"
+        },
+        "id": {
+          "example": "4",
+          "type": "string"
+        },
+        "in_category_listing": {
+          "description": "InCategoryListing is false for the one id the category listing\nrejects (\"bestseller\", which exists only as a leaderboard).",
+          "type": "boolean"
+        },
+        "in_leaderboard": {
+          "description": "InLeaderboard is true when /substack/leaderboard accepts this id.",
+          "type": "boolean"
+        },
+        "name": {
+          "example": "Technology",
+          "type": "string"
+        },
+        "slug": {
+          "example": "technology",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.CategoryResult": {
+      "properties": {
+        "category_id": {
+          "example": "4",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "publications": {
+          "items": {
+            "$ref": "#/definitions/substack.PublicationListItem"
+          },
+          "type": "array"
+        },
+        "type": {
+          "example": "paid",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.Contributor": {
+      "properties": {
+        "bestseller_tier": {
+          "type": "integer"
+        },
+        "bio": {
+          "type": "string"
+        },
+        "handle": {
+          "type": "string"
+        },
+        "id": {
+          "example": 29561926,
+          "type": "integer"
+        },
+        "is_byline_only": {
+          "type": "boolean"
+        },
+        "name": {
+          "example": "Sergiu Klainerman",
+          "type": "string"
+        },
+        "photo_url": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.ContributorsResult": {
+      "properties": {
+        "contributors": {
+          "items": {
+            "$ref": "#/definitions/substack.Contributor"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "publication": {
+          "example": "www.thefp.com",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.ExploreModule": {
+      "properties": {
+        "category_id": {
+          "type": "string"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "$ref": "#/definitions/substack.Note"
+          },
+          "type": "array"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/substack.Post"
+          },
+          "type": "array"
+        },
+        "profiles": {
+          "items": {
+            "$ref": "#/definitions/substack.User"
+          },
+          "type": "array"
+        },
+        "publications": {
+          "items": {
+            "$ref": "#/definitions/substack.PublicationListItem"
+          },
+          "type": "array"
+        },
+        "title": {
+          "example": "Trending posts",
+          "type": "string"
+        },
+        "topics": {
+          "items": {
+            "$ref": "#/definitions/substack.ExploreTopic"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Type is the upstream module kind. Known values:\ntrendingTopicsExplore, trendingPostsExplore, newBestsellersExplore,\nvideoSuggestionsExplore, categoryLeaderboard, comment, post.",
+          "example": "trendingPostsExplore",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.ExploreResult": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "modules": {
+          "items": {
+            "$ref": "#/definitions/substack.ExploreModule"
+          },
+          "type": "array"
+        },
+        "next_cursor": {
+          "type": "string"
+        },
+        "tab": {
+          "example": "explore",
+          "type": "string"
+        },
+        "type": {
+          "example": "base",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.ExploreTopic": {
+      "properties": {
+        "alternate_queries": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "category": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "first_trending_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "query": {
+          "example": "Trump campaign rhetoric 2026",
+          "type": "string"
+        },
+        "source": {
+          "example": "search_history",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.LeaderboardEntry": {
+      "properties": {
+        "author": {
+          "$ref": "#/definitions/substack.User"
+        },
+        "publication": {
+          "$ref": "#/definitions/substack.PublicationListItem"
+        },
+        "rank": {
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "substack.LeaderboardResult": {
+      "properties": {
+        "category_id": {
+          "example": "96",
+          "type": "string"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/substack.LeaderboardEntry"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "title": {
+          "example": "Culture Bestsellers",
+          "type": "string"
+        },
+        "type": {
+          "example": "trending",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.Note": {
+      "properties": {
+        "attached_post": {
+          "$ref": "#/definitions/substack.NotePost"
+        },
+        "author_bestseller_tier": {
+          "type": "integer"
+        },
+        "author_handle": {
+          "example": "jameelajamil",
+          "type": "string"
+        },
+        "author_id": {
+          "example": 138271663,
+          "type": "integer"
+        },
+        "author_name": {
+          "example": "Jameela Jamil",
+          "type": "string"
+        },
+        "author_photo_url": {
+          "type": "string"
+        },
+        "author_url": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "edited_at": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "id": {
+          "example": 316240438,
+          "type": "integer"
+        },
+        "is_ai_generated": {
+          "type": "boolean"
+        },
+        "language": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "reaction_count": {
+          "example": 12846,
+          "type": "integer"
+        },
+        "reactions": {
+          "additionalProperties": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "reply_count": {
+          "example": 129,
+          "type": "integer"
+        },
+        "restack_count": {
+          "example": 1139,
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.NotePost": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.NoteRepliesResult": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "more_count": {
+          "description": "MoreCount is how many further reply branches the upstream reports.",
+          "type": "integer"
+        },
+        "next_cursor": {
+          "type": "string"
+        },
+        "note_id": {
+          "example": 316240438,
+          "type": "integer"
+        },
+        "replies": {
+          "items": {
+            "$ref": "#/definitions/substack.Note"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "substack.NoteRestacksResult": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "type": "string"
+        },
+        "note_id": {
+          "example": 316240438,
+          "type": "integer"
+        },
+        "restacks": {
+          "items": {
+            "$ref": "#/definitions/substack.Note"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "substack.NotesFeedResult": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "$ref": "#/definitions/substack.Note"
+          },
+          "type": "array"
+        },
+        "tab": {
+          "example": "for-you",
+          "type": "string"
+        },
+        "type": {
+          "example": "base",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.NotesFeedTab": {
+      "properties": {
+        "id": {
+          "example": "for-you",
+          "type": "string"
+        },
+        "name": {
+          "example": "For you",
+          "type": "string"
+        },
+        "type": {
+          "example": "base",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.NotesFeedTabsResult": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "surface": {
+          "example": "feed",
+          "type": "string"
+        },
+        "tabs": {
+          "items": {
+            "$ref": "#/definitions/substack.NotesFeedTab"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "substack.PlanCurrency": {
+      "properties": {
+        "amount_cents": {
+          "example": 900,
+          "type": "integer"
+        },
+        "currency": {
+          "example": "eur",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.Post": {
+      "properties": {
+        "audience": {
+          "example": "everyone",
+          "type": "string"
+        },
+        "comment_count": {
+          "type": "integer"
+        },
+        "cover_image_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of the post the typed fields do not\nmodel. The post detail route returns the whole object, body_html and\nthe other 60-odd keys included (maintainer decision 2026-11-30).",
+          "type": "object"
+        },
+        "id": {
+          "example": 213613469,
+          "type": "integer"
+        },
+        "paywalled": {
+          "type": "boolean"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "reaction_count": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "example": "newsletter",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.PostByline": {
+      "properties": {
+        "handle": {
+          "type": "string"
+        },
+        "id": {
+          "example": 134996999,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Max Kan",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.PostDetail": {
+      "properties": {
+        "audience": {
+          "example": "everyone",
+          "type": "string"
+        },
+        "bylines": {
+          "items": {
+            "$ref": "#/definitions/substack.PostByline"
+          },
+          "type": "array"
+        },
+        "comment_count": {
+          "type": "integer"
+        },
+        "cover_image_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of the post the typed fields do not\nmodel. The post detail route returns the whole object, body_html and\nthe other 60-odd keys included (maintainer decision 2026-11-30).",
+          "type": "object"
+        },
+        "id": {
+          "example": 213613469,
+          "type": "integer"
+        },
+        "paywalled": {
+          "type": "boolean"
+        },
+        "podcast_duration_seconds": {
+          "type": "integer"
+        },
+        "podcast_url": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "reaction_count": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "example": "newsletter",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "wordcount": {
+          "example": 3953,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "substack.PostsResult": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/substack.Post"
+          },
+          "type": "array"
+        },
+        "publication": {
+          "example": "semianalysis",
+          "type": "string"
+        },
+        "search": {
+          "example": "nvidia",
+          "type": "string"
+        },
+        "sort": {
+          "example": "new",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.Publication": {
+      "properties": {
+        "author_id": {
+          "type": "integer"
+        },
+        "copyright": {
+          "type": "string"
+        },
+        "custom_domain": {
+          "type": "string"
+        },
+        "explicit": {
+          "type": "boolean"
+        },
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "hero_text": {
+          "type": "string"
+        },
+        "id": {
+          "example": 6349492,
+          "type": "integer"
+        },
+        "invite_only": {
+          "type": "boolean"
+        },
+        "language": {
+          "type": "string"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "SemiAnalysis",
+          "type": "string"
+        },
+        "subdomain": {
+          "type": "string"
+        },
+        "subscribers": {
+          "$ref": "#/definitions/substack.SubscriberCounts"
+        },
+        "subscription": {
+          "$ref": "#/definitions/substack.Subscription"
+        },
+        "url": {
+          "example": "https://semianalysis.substack.com",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.PublicationListItem": {
+      "properties": {
+        "author_handle": {
+          "type": "string"
+        },
+        "author_id": {
+          "type": "integer"
+        },
+        "author_name": {
+          "example": "Dylan Patel",
+          "type": "string"
+        },
+        "custom_domain": {
+          "type": "string"
+        },
+        "explicit": {
+          "type": "boolean"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of the publication object the typed\nfields do not model (recommendations rows return the whole object,\nsubscribe_auth_token included). Omitted when empty.",
+          "type": "object"
+        },
+        "hero_text": {
+          "type": "string"
+        },
+        "id": {
+          "example": 6349492,
+          "type": "integer"
+        },
+        "language": {
+          "type": "string"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "SemiAnalysis",
+          "type": "string"
+        },
+        "payments_enabled": {
+          "type": "boolean"
+        },
+        "subdomain": {
+          "example": "semianalysis",
+          "type": "string"
+        },
+        "subscribers": {
+          "$ref": "#/definitions/substack.SubscriberCounts"
+        },
+        "subscription": {
+          "$ref": "#/definitions/substack.Subscription"
+        },
+        "url": {
+          "example": "https://semianalysis.substack.com",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.RecommendationsResult": {
+      "properties": {
+        "publication_id": {
+          "example": 6349492,
+          "type": "integer"
+        },
+        "recommendations": {
+          "items": {
+            "$ref": "#/definitions/substack.PublicationListItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "substack.SearchResult": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "focused_posts": {
+          "items": {
+            "$ref": "#/definitions/substack.Post"
+          },
+          "type": "array"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/substack.Post"
+          },
+          "type": "array"
+        },
+        "publications": {
+          "items": {
+            "$ref": "#/definitions/substack.PublicationListItem"
+          },
+          "type": "array"
+        },
+        "query": {
+          "example": "artificial intelligence",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.SubscriberCounts": {
+      "properties": {
+        "follower_count": {
+          "example": 365727,
+          "type": "integer"
+        },
+        "paid_rough": {
+          "description": "PaidRough and PaidRoughInt are the only paid-subscriber figures\nSubstack publishes, and both are buckets rather than counts.\nPaidRoughInt is the finer of the two and is always present; PaidTier\nis the coarser threshold behind the public bestseller badge.",
+          "example": "Thousands of paid subscribers",
+          "type": "string"
+        },
+        "paid_rough_int": {
+          "example": 1000,
+          "type": "integer"
+        },
+        "paid_tier": {
+          "example": 1000,
+          "type": "integer"
+        },
+        "total": {
+          "example": 315000,
+          "type": "integer"
+        },
+        "total_display": {
+          "example": "315K+",
+          "type": "string"
+        },
+        "total_hidden": {
+          "type": "boolean"
+        },
+        "total_rough": {
+          "example": "Hundreds of thousands of subscribers",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.Subscription": {
+      "properties": {
+        "annual_disabled": {
+          "type": "boolean"
+        },
+        "app_store_plans": {
+          "items": {
+            "$ref": "#/definitions/substack.AppStorePlan"
+          },
+          "type": "array"
+        },
+        "founding_benefits": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "founding_plan_name": {
+          "example": "Founding Member",
+          "type": "string"
+        },
+        "free_benefits": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "free_trial_enabled": {
+          "type": "boolean"
+        },
+        "group_discount_percent": {
+          "example": 20,
+          "type": "number"
+        },
+        "monthly_disabled": {
+          "type": "boolean"
+        },
+        "paid_benefits": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "payments_state": {
+          "example": "enabled",
+          "type": "string"
+        },
+        "plans": {
+          "items": {
+            "$ref": "#/definitions/substack.SubscriptionPlan"
+          },
+          "type": "array"
+        },
+        "pledges_enabled": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "substack.SubscriptionPlan": {
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "amount_cents": {
+          "example": 5000,
+          "type": "integer"
+        },
+        "currencies": {
+          "items": {
+            "$ref": "#/definitions/substack.PlanCurrency"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "example": "usd",
+          "type": "string"
+        },
+        "id": {
+          "example": "monthly50usd_982ddb86",
+          "type": "string"
+        },
+        "interval": {
+          "example": "month",
+          "type": "string"
+        },
+        "interval_count": {
+          "example": 1,
+          "type": "integer"
+        },
+        "kind": {
+          "example": "monthly",
+          "type": "string"
+        },
+        "nickname": {
+          "example": "$50 a month",
+          "type": "string"
+        },
+        "trial_period_days": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "substack.User": {
+      "properties": {
+        "bestseller_tier": {
+          "example": 10000,
+          "type": "integer"
+        },
+        "bio": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "handle": {
+          "example": "pragmaticengineer",
+          "type": "string"
+        },
+        "id": {
+          "example": 2067309,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Gergely Orosz",
+          "type": "string"
+        },
+        "photo_url": {
+          "type": "string"
+        },
+        "profile_set_up_at": {
+          "type": "string"
+        },
+        "publications": {
+          "items": {
+            "$ref": "#/definitions/substack.UserPublication"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "subscribers": {
+          "$ref": "#/definitions/substack.SubscriberCounts"
+        },
+        "subscriptions": {
+          "items": {
+            "$ref": "#/definitions/substack.UserSubscription"
+          },
+          "type": "array"
+        },
+        "url": {
+          "example": "https://substack.com/@pragmaticengineer",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.UserActivityItem": {
+      "properties": {
+        "kind": {
+          "example": "comment_restack",
+          "type": "string"
+        },
+        "note": {
+          "$ref": "#/definitions/substack.Note"
+        },
+        "post": {
+          "$ref": "#/definitions/substack.Post"
+        },
+        "timestamp": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.UserActivityResult": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/substack.UserActivityItem"
+          },
+          "type": "array"
+        },
+        "next_cursor": {
+          "type": "string"
+        },
+        "types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "user_id": {
+          "example": 49731969,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "substack.UserConnectionsResult": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "list": {
+          "example": "followers",
+          "type": "string"
+        },
+        "name": {
+          "example": "Followers",
+          "type": "string"
+        },
+        "user_id": {
+          "example": 49731969,
+          "type": "integer"
+        },
+        "users": {
+          "items": {
+            "$ref": "#/definitions/substack.User"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "substack.UserPublication": {
+      "properties": {
+        "custom_domain": {
+          "type": "string"
+        },
+        "id": {
+          "example": 458709,
+          "type": "integer"
+        },
+        "is_primary": {
+          "type": "boolean"
+        },
+        "name": {
+          "example": "The Pragmatic Engineer",
+          "type": "string"
+        },
+        "role": {
+          "example": "admin",
+          "type": "string"
+        },
+        "subdomain": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.UserSearchResult": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the complete document Substack sent for this response under\n\"upstream\" (see upstreamDocument): every key, including the ones the typed\nfields above normalize or do not model. Omitted on nested copies.",
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "query": {
+          "example": "pragmatic engineer",
+          "type": "string"
+        },
+        "users": {
+          "items": {
+            "$ref": "#/definitions/substack.User"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "substack.UserSubscription": {
+      "properties": {
+        "is_founding": {
+          "type": "boolean"
+        },
+        "membership_state": {
+          "example": "free_signup",
+          "type": "string"
+        },
+        "publication_id": {
+          "type": "integer"
+        },
+        "publication_name": {
+          "type": "string"
+        },
+        "subdomain": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.CategoriesResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.categoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.CategoryResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.contributorsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.ContributorsResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.exploreResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.ExploreResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.leaderboardResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.LeaderboardResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.noteRepliesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.NoteRepliesResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.noteResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.Note"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.noteRestacksResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.NoteRestacksResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.notesFeedResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.NotesFeedResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.notesFeedTabsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.NotesFeedTabsResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.postResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.PostDetail"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.postsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.PostsResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.publicationResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.Publication"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.recommendationsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.RecommendationsResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.SearchResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.userActivityResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.UserActivityResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.userConnectionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.UserConnectionsResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.userResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.User"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "substack.userSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/substack.UserSearchResult"
+        },
+        "msg": {
+          "example": "success",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/substack/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every public Substack category, with the category id required by /substack/category. Ids span two spaces: 32 categories use a numeric id and one uses the string id `podcast`. Both are accepted by /substack/category.",
+        "operationId": "substack-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Substack categories",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/category": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a category's public publication leaderboard. Each row carries the publication's subscriber signals and its full subscription offering (web plans with multi-currency pricing, App Store plans, and per-tier benefits). Subscriber totals are published to roughly three significant figures and are opt-in per writer; paid subscriber figures are only ever buckets. Upstream serves 25 publications per page and accepts pages 0-26, so at most 675 publications are reachable per category and type.",
+        "operationId": "substack-category",
+        "parameters": [
+          {
+            "description": "Category id from /substack/categories. Numeric for 32 categories, or the string podcast.",
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "string",
+            "x-example": "4"
+          },
+          {
+            "default": "paid",
+            "description": "Ranking to read",
+            "enum": [
+              "paid",
+              "free"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based page, 0-26",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.categoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the publications ranked in one Substack category",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/explore": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of Substack's Explore surface. Explore is a feed of heterogeneous modules rather than a flat list, so each page returns the modules it contains and every module names its own type. Known module types are `trendingTopicsExplore` (trending topics and suggested searches), `trendingPostsExplore`, `newBestsellersExplore`, `videoSuggestionsExplore`, `categoryLeaderboard`, `comment` (a single Note) and `post` (a single post). Only the collections a module actually carries are populated. Pagination is cursor-based; early pages are curated shelves and later pages are individual Notes and posts.",
+        "operationId": "substack-explore",
+        "parameters": [
+          {
+            "default": "explore",
+            "description": "Explore tab id from the tabs endpoint with surface=explore",
+            "in": "query",
+            "name": "tab",
+            "type": "string",
+            "x-example": "explore"
+          },
+          {
+            "default": "base",
+            "description": "Tab type",
+            "enum": [
+              "base",
+              "secondary",
+              "category"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Opaque cursor from a previous response's next_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.exploreResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse the public Substack Explore surface",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/leaderboard": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a category's bestseller leaderboard, pairing each ranked publication with its author. This is a different surface from /substack/category: it exposes the trending ranking (the site's \"Rising\" tab), validates its ranking values rather than silently defaulting, accepts the extra cross-category id `bestseller`, and returns the author alongside the publication. Use a category_id from /substack/categories whose in_leaderboard is true. Upstream serves 25 rows per page and accepts pages 0-25.",
+        "operationId": "substack-leaderboard",
+        "parameters": [
+          {
+            "description": "Category id from /substack/categories with in_leaderboard true. Numeric, or the string ids podcast or bestseller.",
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "string",
+            "x-example": "96"
+          },
+          {
+            "default": "trending",
+            "description": "Ranking to read",
+            "enum": [
+              "trending",
+              "paid",
+              "all"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based page, 0-25",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.leaderboardResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Substack category's bestseller leaderboard",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/note": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one public Note with its author, engagement counts, and the post it links to when it has one. Notes are Substack's short-form social posts. note_id is the numeric id from a Note URL: in `/@handle/note/c-316240438` it is `316240438`.",
+        "operationId": "substack-note",
+        "parameters": [
+          {
+            "description": "Numeric Note id",
+            "in": "query",
+            "name": "note_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 316240438
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.noteResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one public Substack Note",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/note/replies": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of public replies to a Note, each in the same shape as /substack/note. Pagination is cursor-based: pass the previous response's next_cursor back as cursor.",
+        "operationId": "substack-note-replies",
+        "parameters": [
+          {
+            "description": "Numeric Note id",
+            "in": "query",
+            "name": "note_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 316240438
+          },
+          {
+            "description": "Opaque cursor from a previous response's next_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.noteRepliesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List replies to a Substack Note",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/note/restacks": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of the Notes that restacked a given Note, each in the same shape as the single-Note endpoint. A restack may carry its own commentary in `body` or be a bare reshare with an empty body. Pagination is cursor-based.",
+        "operationId": "substack-note-restacks",
+        "parameters": [
+          {
+            "description": "Numeric Note id",
+            "in": "query",
+            "name": "note_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 316240438
+          },
+          {
+            "description": "Opaque cursor from a previous response's next_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.noteRestacksResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the Notes that restacked a Substack Note",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/notes": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of the public Notes feed for one tab. tab and type come as a pair from the Notes feed tabs endpoint. Pagination is cursor-based: pass the previous response's next_cursor back as cursor. Post-only rows in the upstream feed are omitted; every returned row is a Note.",
+        "operationId": "substack-notes",
+        "parameters": [
+          {
+            "default": "for-you",
+            "description": "Feed tab id from the Notes feed tabs endpoint",
+            "in": "query",
+            "name": "tab",
+            "type": "string",
+            "x-example": "for-you"
+          },
+          {
+            "default": "base",
+            "description": "Tab type from the Notes feed tabs endpoint",
+            "enum": [
+              "base",
+              "secondary",
+              "category"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Opaque cursor from a previous response's next_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.notesFeedResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse the public Substack Notes feed",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/notes/tabs": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every selectable tab for one surface. The two surfaces expose different tab sets: `feed` has 34 tabs (the main feed, the bestseller feed, and one per category) and `explore` has 33. Each row's id and type must be passed together to the matching feed endpoint, which rejects a tab whose type does not match.",
+        "operationId": "substack-notes-tabs",
+        "parameters": [
+          {
+            "default": "feed",
+            "description": "Which surface's tabs to list",
+            "enum": [
+              "feed",
+              "explore"
+            ],
+            "in": "query",
+            "name": "surface",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.notesFeedTabsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the Substack feed tabs",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/post": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one public post with the extended metadata the archive listing omits, including word count, every credited byline, and podcast audio details where the post has them. Every other key Substack sends for the post, the body (`body_html`) included, is returned in `extras`.",
+        "operationId": "substack-post",
+        "parameters": [
+          {
+            "description": "Publication subdomain or custom domain",
+            "in": "query",
+            "name": "publication",
+            "required": true,
+            "type": "string",
+            "x-example": "semianalysis"
+          },
+          {
+            "description": "Post slug, the trailing path segment of the post URL",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "koreas-trillion-dollar-sovereign"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.postResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one public Substack post",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/publication": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a publication's public profile and its complete subscription offering: every purchasable web plan with per-currency pricing, the separately priced App Store plans, per-tier benefit copy, and the toggles governing which tiers are sold. Identify the publication by name (a subdomain such as semianalysis, or a custom domain such as www.thefp.com) or by numeric publication_id -- exactly one is required. Prefer publication_id when you have it: it reads a compact document, while resolving by name has to parse the publication's full homepage.",
+        "operationId": "substack-publication",
+        "parameters": [
+          {
+            "description": "Publication subdomain or custom domain. Provide this or publication_id.",
+            "in": "query",
+            "name": "publication",
+            "type": "string",
+            "x-example": "semianalysis"
+          },
+          {
+            "description": "Numeric publication id. Cheaper than resolving by name. Provide this or publication.",
+            "in": "query",
+            "name": "publication_id",
+            "type": "integer",
+            "x-example": 6349492
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.publicationResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Substack publication and its subscription offering",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/publication/contributors": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of the writers credited on a publication, ranked as Substack ranks them. Rows include each writer's handle, profile URL, and bestseller badge tier, so a publication can be fanned out into individual /substack/user lookups. Large publications return several hundred contributors on the first page.",
+        "operationId": "substack-publication-contributors",
+        "parameters": [
+          {
+            "description": "Publication subdomain or custom domain",
+            "in": "query",
+            "name": "publication",
+            "required": true,
+            "type": "string",
+            "x-example": "www.thefp.com"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.contributorsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Substack publication's public contributors",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/publication/posts": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a publication's public post archive with title, subtitle, canonical URL, publish date, engagement counts, and whether each post is paywalled. search filters the publication's own posts full-text; a query with no matches returns an empty list rather than the unfiltered archive. The requested offset/limit window is bounded to at most 160 rows.",
+        "operationId": "substack-publication-posts",
+        "parameters": [
+          {
+            "description": "Publication subdomain or custom domain",
+            "in": "query",
+            "name": "publication",
+            "required": true,
+            "type": "string",
+            "x-example": "semianalysis"
+          },
+          {
+            "description": "Full-text filter over the publication's own posts",
+            "in": "query",
+            "name": "search",
+            "type": "string",
+            "x-example": "nvidia"
+          },
+          {
+            "default": "new",
+            "description": "Archive ordering",
+            "enum": [
+              "new",
+              "top",
+              "community"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based row offset. offset plus limit must not exceed 160 rows.",
+            "in": "query",
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "default": 12,
+            "description": "Rows per page, 1-50. The requested offset-plus-limit window is capped at 160 rows.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.postsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Substack publication's public post archive",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/publication/recommendations": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the publications a given publication recommends to its own readers, as a publication-to-publication graph. Useful for discovering publications beyond the 675-per-category ceiling on /substack/category. publication_id is the numeric id returned by /substack/publication, /substack/category, or /substack/user.",
+        "operationId": "substack-publication-recommendations",
+        "parameters": [
+          {
+            "description": "Numeric publication id",
+            "in": "query",
+            "name": "publication_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 6349492
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.recommendationsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the publications one Substack publication recommends",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches posts across all of Substack and returns the publications that also matched, unlike /substack/publication/posts which searches within a single publication. Set focus_publication_id to additionally receive that one publication's own matching posts in focused_posts alongside the site-wide results.",
+        "operationId": "substack-search",
+        "parameters": [
+          {
+            "description": "Search text",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "artificial intelligence"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based page, 20 posts per page",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Numeric publication id whose own matching posts are returned in focused_posts",
+            "in": "query",
+            "name": "focus_publication_id",
+            "type": "integer",
+            "x-example": 6349492
+          },
+          {
+            "description": "Cap on focused_posts, 1-20. Requires focus_publication_id.",
+            "in": "query",
+            "name": "focus_limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search posts and publications across Substack",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/user": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one public Substack profile: identity, the publications the writer contributes to, their publicly visible subscriptions, and every subscriber signal Substack publishes. total is opt-in per writer and rounded to roughly three significant figures; when a writer hides it, total_hidden is true and total is 0, which must not be read as zero subscribers. paid_rough, paid_rough_int, and paid_tier are buckets - no exact paid subscriber count is published anywhere. follower_count is exact but counts followers, not subscribers.",
+        "operationId": "substack-user",
+        "parameters": [
+          {
+            "description": "Substack profile handle",
+            "in": "query",
+            "name": "handle",
+            "required": true,
+            "type": "string",
+            "x-example": "pragmaticengineer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.userResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a public Substack writer profile",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/user/activity": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a user's public activity: the notes they wrote, posts they published, and items they liked, replied to, or restacked. types is an optional comma-separated filter accepting `note`, `post`, `like`, `replies` and `restack`; omit it for the default mixed feed. Each item's kind is the upstream's own finer-grained label, so filtering on `restack` returns both `comment_restack` and `post_restack` items. Pagination is cursor-based.",
+        "operationId": "substack-user-activity",
+        "parameters": [
+          {
+            "description": "Numeric user id from the user endpoint",
+            "in": "query",
+            "name": "user_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 49731969
+          },
+          {
+            "description": "Comma-separated activity kinds: note, post, like, replies, restack",
+            "in": "query",
+            "name": "types",
+            "type": "string",
+            "x-example": "note,post"
+          },
+          {
+            "description": "Opaque cursor from a previous response's next_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.userActivityResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Substack user's public activity",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/user/connections": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one of a user's public connection lists. Each entry is a full profile in the same shape as /substack/user, subscriber signals included. user_id is the numeric id returned by /substack/user. The upstream returns a bounded preview of each list rather than the complete membership.",
+        "operationId": "substack-user-connections",
+        "parameters": [
+          {
+            "description": "Numeric user id from /substack/user",
+            "in": "query",
+            "name": "user_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 49731969
+          },
+          {
+            "default": "followers",
+            "description": "Which list to read",
+            "enum": [
+              "followers",
+              "following",
+              "subscribers"
+            ],
+            "in": "query",
+            "name": "list",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.userConnectionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Substack user's followers, following, or subscribers",
+        "tags": [
+          "substack"
+        ]
+      }
+    },
+    "/substack/user/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches public Substack profiles by name or handle. Each result carries the same subscriber signals as /substack/user, so a search enumerates writers without a second lookup per profile. Returns 20 profiles per page; use has_more rather than assuming a fixed depth, since result counts vary by query.",
+        "operationId": "substack-user-search",
+        "parameters": [
+          {
+            "description": "Search text matched against profile names and handles",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "pragmatic engineer"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/substack.userSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search public Substack writer profiles",
+        "tags": [
+          "substack"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "substack"
+    }
+  ]
+}
