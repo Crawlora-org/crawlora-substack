@@ -1,0 +1,984 @@
+{
+  "platform": "substack",
+  "operationCount": 19,
+  "operationIds": [
+    "substack-categories",
+    "substack-category",
+    "substack-explore",
+    "substack-leaderboard",
+    "substack-note",
+    "substack-note-replies",
+    "substack-note-restacks",
+    "substack-notes",
+    "substack-notes-tabs",
+    "substack-post",
+    "substack-publication",
+    "substack-publication-contributors",
+    "substack-publication-posts",
+    "substack-publication-recommendations",
+    "substack-search",
+    "substack-user",
+    "substack-user-activity",
+    "substack-user-connections",
+    "substack-user-search"
+  ],
+  "methods": {
+    "categories": "substack-categories",
+    "category": "substack-category",
+    "explore": "substack-explore",
+    "leaderboard": "substack-leaderboard",
+    "note": "substack-note",
+    "note_replies": "substack-note-replies",
+    "note_restacks": "substack-note-restacks",
+    "notes": "substack-notes",
+    "notes_tabs": "substack-notes-tabs",
+    "post": "substack-post",
+    "publication": "substack-publication",
+    "publication_contributors": "substack-publication-contributors",
+    "publication_posts": "substack-publication-posts",
+    "publication_recommendations": "substack-publication-recommendations",
+    "search": "substack-search",
+    "user": "substack-user",
+    "user_activity": "substack-user-activity",
+    "user_connections": "substack-user-connections",
+    "user_search": "substack-user-search"
+  },
+  "operations": {
+    "substack-categories": {
+      "id": "substack-categories",
+      "method": "GET",
+      "path": "/substack/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-category": {
+      "id": "substack-category",
+      "method": "GET",
+      "path": "/substack/category",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "paid",
+            "free"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category id from /substack/categories. Numeric for 32 categories, or the string podcast.",
+          "in": "query",
+          "name": "category_id",
+          "required": true,
+          "type": "string",
+          "x-example": "4"
+        },
+        {
+          "default": "paid",
+          "description": "Ranking to read",
+          "enum": [
+            "paid",
+            "free"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based page, 0-26",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-explore": {
+      "id": "substack-explore",
+      "method": "GET",
+      "path": "/substack/explore",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tab",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "base",
+            "secondary",
+            "category"
+          ]
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "explore",
+          "description": "Explore tab id from the tabs endpoint with surface=explore",
+          "in": "query",
+          "name": "tab",
+          "type": "string",
+          "x-example": "explore"
+        },
+        {
+          "default": "base",
+          "description": "Tab type",
+          "enum": [
+            "base",
+            "secondary",
+            "category"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Opaque cursor from a previous response's next_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-leaderboard": {
+      "id": "substack-leaderboard",
+      "method": "GET",
+      "path": "/substack/leaderboard",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "trending",
+            "paid",
+            "all"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category id from /substack/categories with in_leaderboard true. Numeric, or the string ids podcast or bestseller.",
+          "in": "query",
+          "name": "category_id",
+          "required": true,
+          "type": "string",
+          "x-example": "96"
+        },
+        {
+          "default": "trending",
+          "description": "Ranking to read",
+          "enum": [
+            "trending",
+            "paid",
+            "all"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based page, 0-25",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-note": {
+      "id": "substack-note",
+      "method": "GET",
+      "path": "/substack/note",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "note_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Note id",
+          "in": "query",
+          "name": "note_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 316240438
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-note-replies": {
+      "id": "substack-note-replies",
+      "method": "GET",
+      "path": "/substack/note/replies",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "note_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Note id",
+          "in": "query",
+          "name": "note_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 316240438
+        },
+        {
+          "description": "Opaque cursor from a previous response's next_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-note-restacks": {
+      "id": "substack-note-restacks",
+      "method": "GET",
+      "path": "/substack/note/restacks",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "note_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Note id",
+          "in": "query",
+          "name": "note_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 316240438
+        },
+        {
+          "description": "Opaque cursor from a previous response's next_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-notes": {
+      "id": "substack-notes",
+      "method": "GET",
+      "path": "/substack/notes",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tab",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "base",
+            "secondary",
+            "category"
+          ]
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "for-you",
+          "description": "Feed tab id from the Notes feed tabs endpoint",
+          "in": "query",
+          "name": "tab",
+          "type": "string",
+          "x-example": "for-you"
+        },
+        {
+          "default": "base",
+          "description": "Tab type from the Notes feed tabs endpoint",
+          "enum": [
+            "base",
+            "secondary",
+            "category"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Opaque cursor from a previous response's next_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-notes-tabs": {
+      "id": "substack-notes-tabs",
+      "method": "GET",
+      "path": "/substack/notes/tabs",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "surface",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "feed",
+            "explore"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "feed",
+          "description": "Which surface's tabs to list",
+          "enum": [
+            "feed",
+            "explore"
+          ],
+          "in": "query",
+          "name": "surface",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-post": {
+      "id": "substack-post",
+      "method": "GET",
+      "path": "/substack/post",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "publication",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Publication subdomain or custom domain",
+          "in": "query",
+          "name": "publication",
+          "required": true,
+          "type": "string",
+          "x-example": "semianalysis"
+        },
+        {
+          "description": "Post slug, the trailing path segment of the post URL",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "koreas-trillion-dollar-sovereign"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-publication": {
+      "id": "substack-publication",
+      "method": "GET",
+      "path": "/substack/publication",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "publication",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "publication_id",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Publication subdomain or custom domain. Provide this or publication_id.",
+          "in": "query",
+          "name": "publication",
+          "type": "string",
+          "x-example": "semianalysis"
+        },
+        {
+          "description": "Numeric publication id. Cheaper than resolving by name. Provide this or publication.",
+          "in": "query",
+          "name": "publication_id",
+          "type": "integer",
+          "x-example": 6349492
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-publication-contributors": {
+      "id": "substack-publication-contributors",
+      "method": "GET",
+      "path": "/substack/publication/contributors",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "publication",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Publication subdomain or custom domain",
+          "in": "query",
+          "name": "publication",
+          "required": true,
+          "type": "string",
+          "x-example": "www.thefp.com"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based page",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-publication-posts": {
+      "id": "substack-publication-posts",
+      "method": "GET",
+      "path": "/substack/publication/posts",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "publication",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "new",
+            "top",
+            "community"
+          ]
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Publication subdomain or custom domain",
+          "in": "query",
+          "name": "publication",
+          "required": true,
+          "type": "string",
+          "x-example": "semianalysis"
+        },
+        {
+          "description": "Full-text filter over the publication's own posts",
+          "in": "query",
+          "name": "search",
+          "type": "string",
+          "x-example": "nvidia"
+        },
+        {
+          "default": "new",
+          "description": "Archive ordering",
+          "enum": [
+            "new",
+            "top",
+            "community"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based row offset. offset plus limit must not exceed 160 rows.",
+          "in": "query",
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "default": 12,
+          "description": "Rows per page, 1-50. The requested offset-plus-limit window is capped at 160 rows.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-publication-recommendations": {
+      "id": "substack-publication-recommendations",
+      "method": "GET",
+      "path": "/substack/publication/recommendations",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "publication_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric publication id",
+          "in": "query",
+          "name": "publication_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 6349492
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-search": {
+      "id": "substack-search",
+      "method": "GET",
+      "path": "/substack/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "focus_publication_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "focus_limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "artificial intelligence"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based page, 20 posts per page",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Numeric publication id whose own matching posts are returned in focused_posts",
+          "in": "query",
+          "name": "focus_publication_id",
+          "type": "integer",
+          "x-example": 6349492
+        },
+        {
+          "description": "Cap on focused_posts, 1-20. Requires focus_publication_id.",
+          "in": "query",
+          "name": "focus_limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-user": {
+      "id": "substack-user",
+      "method": "GET",
+      "path": "/substack/user",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "handle",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Substack profile handle",
+          "in": "query",
+          "name": "handle",
+          "required": true,
+          "type": "string",
+          "x-example": "pragmaticengineer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-user-activity": {
+      "id": "substack-user-activity",
+      "method": "GET",
+      "path": "/substack/user/activity",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "user_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "types",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric user id from the user endpoint",
+          "in": "query",
+          "name": "user_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 49731969
+        },
+        {
+          "description": "Comma-separated activity kinds: note, post, like, replies, restack",
+          "in": "query",
+          "name": "types",
+          "type": "string",
+          "x-example": "note,post"
+        },
+        {
+          "description": "Opaque cursor from a previous response's next_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-user-connections": {
+      "id": "substack-user-connections",
+      "method": "GET",
+      "path": "/substack/user/connections",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "user_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "list",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "followers",
+            "following",
+            "subscribers"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric user id from /substack/user",
+          "in": "query",
+          "name": "user_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 49731969
+        },
+        {
+          "default": "followers",
+          "description": "Which list to read",
+          "enum": [
+            "followers",
+            "following",
+            "subscribers"
+          ],
+          "in": "query",
+          "name": "list",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "substack-user-search": {
+      "id": "substack-user-search",
+      "method": "GET",
+      "path": "/substack/user/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text matched against profile names and handles",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "pragmatic engineer"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based page",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

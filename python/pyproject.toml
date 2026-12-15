@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crawlora-substack"
+version = "0.1.0"
+description = "Python client for Crawlora's hosted Substack API. Access public publications, posts, author profiles, notes, and category leaderboards."
+readme = "README.md"
+keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "substack", "substack-api", "substack-scraper", "substack-data", "substack-public-publications", "substack-posts", "substack-author-profiles", "substack-notes", "substack-category-leaderboards"]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Crawlora" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Typing :: Typed",
+]
+dependencies = ["typing-extensions>=4.7; python_version < '3.11'"]
+
+[project.optional-dependencies]
+async = ["httpx>=0.27"]
+test = ["mypy>=1.11", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://crawlora.net/?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=substack-python-homepage"
+Documentation = "https://crawlora.net/docs?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=substack-python-api-docs"
+Repository = "https://github.com/Crawlora-org/crawlora-substack"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crawlora_substack"]
+
+[tool.setuptools.package-data]
+"crawlora_substack" = ["py.typed", "*.pyi"]
